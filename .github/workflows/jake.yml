@@ -1,0 +1,15 @@
+name: Jake Github Action
+
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: python:3.8-slim-buster
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v2
+
+    - name: Run Jake
+      uses: sonatype-nexus-community/jake-github-action@main
+      with:
+        packagesListFile: myPackages.list
