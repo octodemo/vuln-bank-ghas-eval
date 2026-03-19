@@ -6,14 +6,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Check out code
-      uses: actions/checkout@v2
-    - name: Setup Python
-      uses: actions/setup-python@v6
-      with:
-        python-version: '3.13' 
+      - name: Check out code
+        uses: actions/checkout@v2
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
 
-    - name: Run Jake
-      uses: sonatype-nexus-community/jake-github-action@main
-      with:
-        packagesListFile: myPackages.list
+      - name: Generate packages list
+        run: pip freeze | sed 's/==/ /g' > myPackages.list
+
+      - name: Run Jake
+        uses: sonatype-nexus-community/jake-github-action@main
+        with:
+          packagesListFile: myPackages.list
